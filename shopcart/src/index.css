@@ -148,3 +148,8 @@ a {
     transition: none !important;
   }
 }
+
+.btn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}

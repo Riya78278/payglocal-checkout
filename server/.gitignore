@@ -1,0 +1,7 @@
+node_modules
+# Secrets: never commit these
+.env
+keys/*
+!keys/README.md
+# Local order records
+data/

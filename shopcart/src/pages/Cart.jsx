@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
+import { startPayment } from '../api/payments'
 import CartItem from '../components/CartItem'
 import { useCart } from '../context/CartContext'
 import formatPrice from '../utils/formatPrice'
@@ -7,13 +8,23 @@ import './Cart.css'
 
 function Cart() {
   const { items, cartCount, cartTotal, clearCart } = useCart()
-  // Remember which total the Pay note was shown for, so it hides once the cart changes
-  const [payNoticeTotal, setPayNoticeTotal] = useState(null)
+  const [paying, setPaying] = useState(false)
+  const [payError, setPayError] = useState('')
   const [confirmingClear, setConfirmingClear] = useState(false)
 
   useEffect(() => {
     document.title = cartCount > 0 ? `Cart (${cartCount}) · ShopCart` : 'Cart · ShopCart'
   }, [cartCount])
+
+  // If the shopper presses Back from the payment page, the browser may restore
+  // this page from cache with the button still disabled. Re-enable it.
+  useEffect(() => {
+    const onPageShow = (e) => {
+      if (e.persisted) setPaying(false)
+    }
+    window.addEventListener('pageshow', onPageShow)
+    return () => window.removeEventListener('pageshow', onPageShow)
+  }, [])
 
   if (items.length === 0) {
     return (
@@ -42,9 +53,18 @@ function Cart() {
     )
   }
 
-  const handlePay = () => {
-    // Payment integration comes later
-    setPayNoticeTotal(cartTotal)
+  const handlePay = async () => {
+    if (paying) return // ignore double clicks
+    setPaying(true)
+    setPayError('')
+    try {
+      const { redirectUrl } = await startPayment(items)
+      // Leave the app for PayGlocal's hosted payment page
+      window.location.assign(redirectUrl)
+    } catch (err) {
+      setPayError(err.message)
+      setPaying(false)
+    }
   }
 
   const handleConfirmClear = () => {
@@ -112,15 +132,19 @@ function Cart() {
             type="button"
             className="btn btn-primary btn-lg btn-block"
             onClick={handlePay}
+            disabled={paying}
+            aria-busy={paying}
           >
-            Pay {formatPrice(cartTotal)}
+            {paying ? 'Redirecting to payment…' : `Pay ${formatPrice(cartTotal)}`}
           </button>
 
-          {payNoticeTotal === cartTotal && (
-            <p className="cart-summary__notice" role="status">
-              Payment is coming soon. Your cart has been kept as it is.
+          {payError && (
+            <p className="cart-summary__error" role="alert">
+              {payError}
             </p>
           )}
+
+          <p className="cart-summary__secure">🔒 Secure payment via PayGlocal</p>
 
           <Link to="/" className="cart-summary__continue">
             ← Continue shopping

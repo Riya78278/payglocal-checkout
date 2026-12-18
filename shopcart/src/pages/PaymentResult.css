@@ -1,0 +1,64 @@
+.result {
+  max-width: 480px;
+  margin: 40px auto;
+  padding: 36px 28px;
+  text-align: center;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.result h1 {
+  margin: 16px 0 8px;
+  font-size: 1.4rem;
+}
+
+.result p {
+  margin: 0 0 12px;
+  color: var(--color-muted);
+}
+
+.result__icon {
+  width: 64px;
+  height: 64px;
+  margin: 0 auto;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: #fff;
+}
+
+.result--paid .result__icon {
+  background: #16a34a;
+}
+
+.result--failed .result__icon {
+  background: #dc2626;
+}
+
+.result--pending .result__icon {
+  background: #f59e0b;
+}
+
+.result__ref {
+  font-size: 0.85rem;
+}
+
+.result__ref code {
+  font-size: 0.8rem;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: #f1f5f9;
+  word-break: break-all;
+}
+
+.result__actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 20px;
+}

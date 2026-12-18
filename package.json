@@ -1,0 +1,12 @@
+{
+  "name": "shopcart-project",
+  "private": true,
+  "scripts": {
+    "dev": "concurrently -n server,web -c blue,green \"npm --prefix server run dev\" \"npm --prefix shopcart run dev\"",
+    "test": "npm --prefix server test",
+    "build": "npm --prefix shopcart run build"
+  },
+  "devDependencies": {
+    "concurrently": "^10.1.0"
+  }
+}

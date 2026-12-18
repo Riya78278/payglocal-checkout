@@ -4,4 +4,11 @@ import { defineConfig } from 'vite'
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [react()],
+  server: {
+    port: 5173,
+    // Forward /api calls to the Express backend (server/)
+    proxy: {
+      '/api': 'http://localhost:3001',
+    },
+  },
 })
