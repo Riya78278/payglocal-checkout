@@ -1,0 +1,133 @@
+.cart__heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.cart__heading h1 {
+  margin: 0;
+  font-size: 1.5rem;
+}
+
+.cart__clear {
+  border: none;
+  background: none;
+  padding: 0;
+  color: var(--color-muted);
+  font-size: 0.875rem;
+}
+
+.cart__clear:hover {
+  color: #dc2626;
+  text-decoration: underline;
+}
+
+.cart-layout {
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: 24px;
+  align-items: start;
+}
+
+.cart-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.cart-summary {
+  position: sticky;
+  top: calc(var(--header-height) + 16px);
+  padding: 20px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.cart-summary h2 {
+  margin: 0 0 16px;
+  font-size: 1.1rem;
+}
+
+.cart-summary__row {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 10px;
+  font-size: 0.95rem;
+}
+
+.cart-summary__free {
+  color: #16a34a;
+  font-weight: 600;
+}
+
+.cart-summary__total {
+  margin: 16px 0 18px;
+  padding-top: 14px;
+  border-top: 1px solid var(--color-border);
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.cart-summary__notice {
+  margin: 12px 0 0;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: #fef9c3;
+  color: #854d0e;
+  font-size: 0.875rem;
+}
+
+.cart-summary__continue {
+  display: block;
+  margin-top: 14px;
+  text-align: center;
+  font-size: 0.9rem;
+  color: var(--color-primary);
+}
+
+.cart-summary__continue:hover {
+  text-decoration: underline;
+}
+
+.cart-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 64px 16px;
+  color: var(--color-muted);
+}
+
+.cart-empty h1 {
+  margin: 16px 0 4px;
+  font-size: 1.4rem;
+  color: var(--color-text);
+}
+
+.cart-empty p {
+  margin: 0 0 24px;
+}
+
+@media (max-width: 860px) {
+  .cart-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .cart-summary {
+    position: static;
+  }
+}
+
+.cart__confirm {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.875rem;
+}
